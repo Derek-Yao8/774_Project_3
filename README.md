@@ -110,7 +110,6 @@ such and are never reported as live model calls.
 ```text
 multimodal_agent/       data, profile, planning, execution, models, trainer,
                        preprocessing, evaluation, pipeline, reporting
-mmagent/               backward-compatible imports
 scripts/               setup_datasets, run_submission, verify_outputs, packaging
 tests/                 inspection, planning, execution, pipeline and backend tests
 docs/                  design and code-reuse records

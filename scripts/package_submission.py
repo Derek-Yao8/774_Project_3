@@ -98,7 +98,7 @@ def main(argv=None):
         shutil.copy2(ROOT/name,dest/name)
     check_links(dest)
     include=[]
-    for directory in ['multimodal_agent','mmagent','scripts','tests','configs','docs','submission']:
+    for directory in ['multimodal_agent','scripts','tests','configs','docs','submission']:
         include.extend(p for p in (ROOT/directory).rglob('*') if p.is_file() and '__pycache__' not in p.parts and p!=manifest_path)
     for name in ['README.md','pyproject.toml','requirements.txt','requirements-tested.txt','requirements-macos-tested.txt',
                  'report.pdf','generated_report_1.pdf','generated_report_2.pdf','verification.json','.gitignore',

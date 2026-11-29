@@ -45,18 +45,6 @@ class PipelineRecordTests(unittest.TestCase):
             self.assertEqual(error['stage'],'inspection')
             self.assertFalse(state['test_accessed'])
 
-    def test_legacy_preprocessor_pickle_loads(self):
-        import pickle
-        # This fixture is constructed with the historical module path, then unpickled through the shim.
-        from multimodal_agent.preprocessing import Preprocessor
-        import mmagent.data
-        self.assertIs(mmagent.data.Preprocessor,Preprocessor)
-        original=Preprocessor.__module__
-        try:
-            Preprocessor.__module__='mmagent.data'
-            blob=pickle.dumps(Preprocessor('tabular'))
-        finally:Preprocessor.__module__=original
-        self.assertIsInstance(pickle.loads(blob),Preprocessor)
 
 
 class AIConfiguredPipelineTests(unittest.TestCase):

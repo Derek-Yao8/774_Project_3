@@ -23,7 +23,7 @@ multimodal-run = "multimodal_agent.pipeline:main"
 multimodal-agent = "multimodal_agent.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["multimodal_agent*", "mmagent*"]
+include = ["multimodal_agent*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

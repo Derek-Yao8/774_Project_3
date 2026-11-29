@@ -28,5 +28,4 @@ replace the original winner. Both submitted datasets were executed with live
 Codex planning and local CPU training.
 
 Code reuse is by local copying and adaptation. Project 3 runs from its own
-package and environment. The `mmagent` imports provide compatibility for saved
-Python objects. The current submission packager is `scripts/package_live.py`.
+package and environment. The current submission packager is `scripts/package_live.py`.

@@ -1,10 +1,10 @@
 # Verification of the current agent
 
-Checks refreshed on November 19, 2026.
+Checks refreshed on November 28, 2026.
 
 ## Automated checks
 
-All 37 unit and integration tests pass. They exercise preprocessing, compatible
+All 36 unit and integration tests pass. They exercise preprocessing, compatible
 plan validation, loss settings, architectures, early stopping, checkpoint
 reloads, and complete injected-planner runs with stop and revise decisions.
 The test count and scope are saved in [test_results.json](test_results.json).

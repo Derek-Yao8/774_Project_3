@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+outputs/
+
+# Local data, document drafts and machine artifacts
+.DS_Store
+data/*
+!data/README.md
+!data/checksums.json
+!data/dataset_manifest.json
+output/
+tmp/
+project3_submission.zip
+.env
+.env.*

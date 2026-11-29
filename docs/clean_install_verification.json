@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-19",
+  "fresh_virtual_environment": true,
+  "installed_from_extracted_submission": true,
+  "pip_check": "passed",
+  "cli_help": "passed",
+  "tests_run": 32,
+  "failures": 0,
+  "errors": 0,
+  "saved_output_verification": {
+    "checks": [
+      {
+        "dataset": 1,
+        "checkpoint_reproduces_embeddings": true,
+        "retrieval_metrics_match": true
+      },
+      {
+        "dataset": 2,
+        "checkpoint_reproduces_embeddings": true,
+        "retrieval_metrics_match": true
+      }
+    ],
+    "submission_report_pages": 3
+  },
+  "scope": "Fresh dependency installation, CLI, injected-planner integration tests, and reproduction of both saved live-run models. Dataset downloads and live AI retraining were not repeated."
+}

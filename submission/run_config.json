@@ -1,0 +1,21 @@
+{
+  "scope": "Live AI planning, CPU training, one validation review with optional revision, and final evaluation for two paired biomedical datasets.",
+  "runs": {
+    "roco": {
+      "dataset": "configs/roco.json",
+      "objective": "Learn paired representations for bidirectional image-caption retrieval",
+      "task": "retrieval",
+      "planner": "codex",
+      "max_epochs": 35,
+      "seed": 42
+    },
+    "pbmc": {
+      "dataset": "configs/pbmc.json",
+      "objective": "Discover joint RNA/ATAC structure and predict paired modalities without cell-type labels",
+      "task": "clustering",
+      "planner": "codex",
+      "max_epochs": 35,
+      "seed": 42
+    }
+  }
+}

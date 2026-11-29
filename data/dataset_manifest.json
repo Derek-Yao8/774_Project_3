@@ -1,0 +1,17 @@
+{
+  "roco": {
+    "dataset": "ROCOv2",
+    "mirror": "eltorio/ROCOv2-radiology",
+    "revision": "80ffeef4eb8d34d27cb5c2815305f1d8aee8a83c",
+    "selection": "First 600 rows of source training split; internal train/validation/test split follows",
+    "source": "https://zenodo.org/records/8333645",
+    "license_note": "Mirror lists CC-BY-NC-SA-4.0; original article/image rights also apply.",
+    "samples": 600
+  },
+  "pbmc": {
+    "name": "10x PBMC Multiome CPU subset",
+    "source": "https://cf.10xgenomics.com/samples/cell-arc/1.0.0/pbmc_granulocyte_sorted_10k/pbmc_granulocyte_sorted_10k_filtered_feature_bc_matrix.h5",
+    "selection": "1800 cells, uniform without replacement, seed 42",
+    "license_note": "Public 10x Genomics example data; respect provider terms."
+  }
+}

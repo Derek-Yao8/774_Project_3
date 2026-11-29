@@ -1,0 +1,11 @@
+{
+  "name": "10x PBMC Multiome CPU subset",
+  "objective": "Discover joint RNA/ATAC structure and predict paired modalities without cell-type labels",
+  "task": "clustering",
+  "source": "https://cf.10xgenomics.com/samples/cell-arc/1.0.0/pbmc_granulocyte_sorted_10k/pbmc_granulocyte_sorted_10k_filtered_feature_bc_matrix.h5",
+  "sample_limit": 1800,
+  "modalities": [
+    {"name": "rna", "kind": "rna", "path": "../data/pbmc_multiome.h5", "feature_type": "Gene Expression"},
+    {"name": "atac", "kind": "atac", "path": "../data/pbmc_multiome.h5", "feature_type": "Peaks"}
+  ]
+}

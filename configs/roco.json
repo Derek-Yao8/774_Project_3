@@ -1,0 +1,20 @@
+{
+  "name": "ROCOv2 CPU subset",
+  "objective": "Learn paired representations for bidirectional image-caption retrieval",
+  "task": "retrieval",
+  "source": "https://zenodo.org/records/8333645",
+  "modalities": [
+    {
+      "name": "image",
+      "kind": "image",
+      "path": "../data/roco/pairs.json",
+      "field": "image"
+    },
+    {
+      "name": "caption",
+      "kind": "text",
+      "path": "../data/roco/pairs.json",
+      "field": "text"
+    }
+  ]
+}

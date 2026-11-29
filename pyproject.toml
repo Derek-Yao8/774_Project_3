@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multimodal-agent"
+version = "0.2.0"
+description = "Objective-aware biomedical multimodal representation learning agent"
+requires-python = ">=3.11"
+dynamic = ["dependencies"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+monitoring = ["psutil>=5.9,<8"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[project.scripts]
+multimodal-profile = "multimodal_agent.cli:profile_main"
+multimodal-plan = "multimodal_agent.planning:main"
+multimodal-run = "multimodal_agent.pipeline:main"
+multimodal-agent = "multimodal_agent.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["multimodal_agent*", "mmagent*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

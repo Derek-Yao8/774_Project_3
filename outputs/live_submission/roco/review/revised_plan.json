@@ -1,0 +1,86 @@
+{
+  "schema_version": "2.0",
+  "task": "retrieval",
+  "reason": "Use the remaining round for one controlled test of stronger regularization on the better-performing CNN workflow. Preserve the task, preprocessing, architecture and validation scoring so the effect of weight decay is interpretable.",
+  "candidates": [
+    {
+      "id": "cnn_tfidf_contrastive_wd010",
+      "method": "contrastive",
+      "reason": "Repeat the CNN candidate with weight_decay increased from 0.001 to 0.01 and all other settings unchanged. Its validation score plateaued while training loss continued falling, motivating stronger regularization on only 360 pairs. This is evidence for a targeted experiment, not proof of overfitting or an expected gain. Retain pure paired InfoNCE because reconstruction introduces an additional objective without supporting evidence here.",
+      "preprocessing": [
+        {
+          "name": "image",
+          "method": "image_pixels",
+          "features": 0,
+          "components": 0,
+          "standardize": false,
+          "ngram": 1,
+          "reason": "Preserve the decoded 32x32 grayscale spatial grid and [0,1] intensities required by the CNN; retain the original preprocessing for a controlled comparison."
+        },
+        {
+          "name": "caption",
+          "method": "tfidf",
+          "features": 1000,
+          "components": 0,
+          "standardize": false,
+          "ngram": 1,
+          "reason": "Keep training-fitted unigram TF-IDF at the previously successful requested width. Unigrams limit fragmentation on 360 captions; insufficient vocabulary must fail explicitly without resizing."
+        }
+      ],
+      "encoders": [
+        {
+          "name": "image",
+          "architecture": "cnn",
+          "hidden_dim": 64,
+          "reason": "Retain the spatial inductive bias and hidden width of the stronger initial candidate. Reducing capacity is an alternative, but would confound this weight-decay experiment."
+        },
+        {
+          "name": "caption",
+          "architecture": "linear",
+          "hidden_dim": 0,
+          "reason": "Retain a low-capacity linear text projection to isolate stronger regularization rather than adding nonlinear parameters."
+        }
+      ],
+      "fusion": {
+        "method": "mean",
+        "reason": "Keep the original compact joint representation; bidirectional retrieval continues to compare separate view embeddings."
+      },
+      "latent_dim": 32,
+      "training": {
+        "epochs": 35,
+        "batch_size": 64,
+        "learning_rate": 0.001,
+        "weight_decay": 0.01,
+        "patience": 7,
+        "temperature": 0.15,
+        "reconstruction_weight": 0,
+        "alignment_weight": 0,
+        "supervised_weight": 0
+      }
+    }
+  ],
+  "planner_backend": "codex_cli_chatgpt",
+  "objective": "Learn paired representations for bidirectional image-caption retrieval",
+  "selection_metric": "validation mean bidirectional R@1",
+  "budget": {
+    "candidate_epochs": 35,
+    "device": "cpu"
+  },
+  "profiles": [
+    {
+      "name": "image",
+      "kind": "image",
+      "train_samples": 360,
+      "features": 1024,
+      "sparsity": 0.084130859375,
+      "nonconstant_features": 1024
+    },
+    {
+      "name": "caption",
+      "kind": "text",
+      "train_samples": 360,
+      "mean_characters": 138.775,
+      "empty": 0
+    }
+  ]
+}

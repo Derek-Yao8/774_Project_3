@@ -1,0 +1,161 @@
+{
+  "dataset": "10x PBMC Multiome CPU subset",
+  "objective": "Discover joint RNA/ATAC structure and predict paired modalities without cell-type labels",
+  "seed": 42,
+  "schema_version": "2.0",
+  "selected_candidate": "aligned_linear",
+  "selected_method": "aligned_autoencoder",
+  "selected_configuration": {
+    "id": "aligned_linear",
+    "method": "aligned_autoencoder",
+    "reason": "A compact linear baseline combines reconstruction with explicit paired embedding alignment. This suits shared continuous variation and cross-modal prediction without requiring each cell to be distinguishable from every other cell. Reconstruction discourages collapsed embeddings, though excessive alignment can suppress modality-specific biology. A nonlinear contrastive alternative is included for comparison.",
+    "preprocessing": [
+      {
+        "name": "rna",
+        "method": "library_log1p",
+        "features": 1500,
+        "components": 64,
+        "standardize": true,
+        "ngram": 1,
+        "reason": "Library normalization followed by log1p reduces sequencing-depth and count-scale effects. Select 1500 features by training variance, then fit 64-component SVD and training-only scaling to provide compact, balanced encoder inputs. SVD can discard weak biological signals but reduces CPU cost and noise."
+      },
+      {
+        "name": "atac",
+        "method": "tfidf_counts",
+        "features": 2000,
+        "components": 64,
+        "standardize": true,
+        "ngram": 1,
+        "reason": "Count TF-IDF reduces the influence of ubiquitous peaks while preserving count information. Select 2000 training-variable peaks and fit 64-component SVD plus training-only scaling. This is CPU-efficient but may retain depth-related variation and omit rare accessibility programs; no unsupported component-removal step is assumed."
+      }
+    ],
+    "encoders": [
+      {
+        "name": "rna",
+        "architecture": "linear",
+        "hidden_dim": 0,
+        "reason": "A linear projection limits parameters and overfitting with 1080 training cells, providing an interpretable capacity baseline."
+      },
+      {
+        "name": "atac",
+        "architecture": "linear",
+        "hidden_dim": 0,
+        "reason": "A linear projection matches RNA encoder capacity and tests whether the reduced accessibility representation admits a simple shared mapping."
+      }
+    ],
+    "fusion": {
+      "method": "mean",
+      "reason": "Averaging equally sized aligned embeddings produces a compact 32-dimensional joint representation and gives both modalities equal nominal weight; it can dilute modality-specific structure."
+    },
+    "latent_dim": 32,
+    "training": {
+      "epochs": 35,
+      "batch_size": 128,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 7,
+      "temperature": 0.15,
+      "reconstruction_weight": 1.0,
+      "alignment_weight": 1.0,
+      "supervised_weight": 0.0
+    }
+  },
+  "validation_selection_score": -0.8687046766281128,
+  "selection_metric": "negative validation mean cross-modal normalized MSE on frozen reference targets",
+  "planner_backend": "codex_cli_chatgpt",
+  "planner_execution": "live_codex",
+  "scientific_revision_rounds": 1,
+  "validation_review": {
+    "action": "revise",
+    "reason": "One controlled revision is justified. The linear aligned autoencoder achieved the better validation score (-0.868705 versus -0.875060) and peaked at epoch 28. Both candidates later worsened while training loss decreased, so longer training is unsupported. Test weaker alignment in the stronger baseline to assess whether retaining more modality-specific information improves prediction. The existing comparison confounds encoder and objective changes and does not establish why the baseline won."
+  },
+  "samples": {
+    "source": 11909,
+    "used": 1800,
+    "train": 1080,
+    "validation": 360,
+    "test": 360
+  },
+  "retrieval": {
+    "a_to_b": {
+      "recall_at_1": 0.022222222222222223,
+      "recall_at_5": 0.15555555555555556,
+      "median_rank": 33.0
+    },
+    "b_to_a": {
+      "recall_at_1": 0.027777777777777776,
+      "recall_at_5": 0.11666666666666667,
+      "median_rank": 40.0
+    },
+    "mean_recall_at_1": 0.025,
+    "gallery_size": 360,
+    "chance_recall_at_1": 0.002777777777777778
+  },
+  "downstream": {
+    "clustering": {
+      "k": 2,
+      "selection": "Maximum validation silhouette over k=2,3,4,5,6,8",
+      "test_silhouette": 0.4034731984138489,
+      "test_cluster_counts": {
+        "0": 152,
+        "1": 208
+      },
+      "interpretation": "Exploratory embedding geometry; clusters are not validated cell types or diagnoses."
+    },
+    "cross_modal_prediction": {
+      "0_to_1": {
+        "normalized_mse": 0.8342876434326172,
+        "mse": 0.10451100766658783,
+        "train_mean_predictor_mse": 0.12526975572109222
+      },
+      "1_to_0": {
+        "normalized_mse": 0.8982766270637512,
+        "mse": 0.31992703676223755,
+        "train_mean_predictor_mse": 0.35615646839141846
+      },
+      "mean_normalized_mse": 0.8662821352481842
+    }
+  },
+  "controls": {
+    "untrained_encoder_retrieval": {
+      "a_to_b": {
+        "recall_at_1": 0.008333333333333333,
+        "recall_at_5": 0.011111111111111112,
+        "median_rank": 177.0
+      },
+      "b_to_a": {
+        "recall_at_1": 0.002777777777777778,
+        "recall_at_5": 0.005555555555555556,
+        "median_rank": 184.5
+      },
+      "mean_recall_at_1": 0.005555555555555556,
+      "gallery_size": 360,
+      "chance_recall_at_1": 0.002777777777777778
+    },
+    "shuffled_pair_retrieval": {
+      "a_to_b": {
+        "recall_at_1": 0.008333333333333333,
+        "recall_at_5": 0.016666666666666666,
+        "median_rank": 177.5
+      },
+      "b_to_a": {
+        "recall_at_1": 0.005555555555555556,
+        "recall_at_5": 0.019444444444444445,
+        "median_rank": 169.5
+      },
+      "mean_recall_at_1": 0.006944444444444444,
+      "gallery_size": 360,
+      "chance_recall_at_1": 0.002777777777777778
+    }
+  },
+  "prediction_target_domain": "fixed_reference_v1: shared training-fitted standardized SVD features",
+  "elapsed_seconds": 81.34928758299793,
+  "limitations": [
+    "One validation review with at most one revised candidate.",
+    "Single split/seed; no statistical or clinical validity is established.",
+    "Small CPU encoders trained from scratch; no pretrained foundation model.",
+    "Exact duplicate content and supplied groups are split together; absent patient/study groups remain a limitation.",
+    "Cross-modal prediction concerns fixed reduced reference features, not raw measurements.",
+    "Complete paired inputs and exactly two modalities are required."
+  ]
+}

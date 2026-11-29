@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "stage": "multimodal_input_inspection",
+  "dataset": "10x PBMC Multiome CPU subset",
+  "objective": "Discover joint RNA/ATAC structure and predict paired modalities without cell-type labels",
+  "task": "clustering",
+  "modalities": [
+    {
+      "name": "rna",
+      "kind": "rna",
+      "train_samples": 1080,
+      "features": 36601,
+      "sparsity": 0.9460386631816374,
+      "nonconstant_features": 23253
+    },
+    {
+      "name": "atac",
+      "kind": "atac",
+      "train_samples": 1080,
+      "features": 108377,
+      "sparsity": 0.9337768725016481,
+      "nonconstant_features": 106177
+    }
+  ],
+  "train_samples": 1080,
+  "labels": {
+    "available": false,
+    "training_classes": 0
+  },
+  "split_policy": {
+    "inspected_split": "train",
+    "fit_preprocessing_on": "train",
+    "validation_for_selection": true,
+    "final_test_once": true
+  },
+  "compute": {
+    "system": "Darwin",
+    "architecture": "arm64",
+    "logical_cpu_count": 8,
+    "physical_memory_bytes": 17179869184,
+    "available_memory_bytes_at_inspection": 5086560256,
+    "memory_note": "Available system memory is a snapshot, not a training allocation or GPU memory budget.",
+    "torch_version": "2.15.0",
+    "mps_available": true,
+    "cuda_available": false,
+    "suggested_device": "mps",
+    "backend_probe_error": null,
+    "selected_device": "cpu",
+    "selection_reason": "User requested public datasets and local CPU execution."
+  }
+}

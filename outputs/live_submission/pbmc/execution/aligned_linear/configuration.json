@@ -1,0 +1,55 @@
+{
+  "id": "aligned_linear",
+  "method": "aligned_autoencoder",
+  "reason": "A compact linear baseline combines reconstruction with explicit paired embedding alignment. This suits shared continuous variation and cross-modal prediction without requiring each cell to be distinguishable from every other cell. Reconstruction discourages collapsed embeddings, though excessive alignment can suppress modality-specific biology. A nonlinear contrastive alternative is included for comparison.",
+  "preprocessing": [
+    {
+      "name": "rna",
+      "method": "library_log1p",
+      "features": 1500,
+      "components": 64,
+      "standardize": true,
+      "ngram": 1,
+      "reason": "Library normalization followed by log1p reduces sequencing-depth and count-scale effects. Select 1500 features by training variance, then fit 64-component SVD and training-only scaling to provide compact, balanced encoder inputs. SVD can discard weak biological signals but reduces CPU cost and noise."
+    },
+    {
+      "name": "atac",
+      "method": "tfidf_counts",
+      "features": 2000,
+      "components": 64,
+      "standardize": true,
+      "ngram": 1,
+      "reason": "Count TF-IDF reduces the influence of ubiquitous peaks while preserving count information. Select 2000 training-variable peaks and fit 64-component SVD plus training-only scaling. This is CPU-efficient but may retain depth-related variation and omit rare accessibility programs; no unsupported component-removal step is assumed."
+    }
+  ],
+  "encoders": [
+    {
+      "name": "rna",
+      "architecture": "linear",
+      "hidden_dim": 0,
+      "reason": "A linear projection limits parameters and overfitting with 1080 training cells, providing an interpretable capacity baseline."
+    },
+    {
+      "name": "atac",
+      "architecture": "linear",
+      "hidden_dim": 0,
+      "reason": "A linear projection matches RNA encoder capacity and tests whether the reduced accessibility representation admits a simple shared mapping."
+    }
+  ],
+  "fusion": {
+    "method": "mean",
+    "reason": "Averaging equally sized aligned embeddings produces a compact 32-dimensional joint representation and gives both modalities equal nominal weight; it can dilute modality-specific structure."
+  },
+  "latent_dim": 32,
+  "training": {
+    "epochs": 35,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "patience": 7,
+    "temperature": 0.15,
+    "reconstruction_weight": 1.0,
+    "alignment_weight": 1.0,
+    "supervised_weight": 0.0
+  }
+}

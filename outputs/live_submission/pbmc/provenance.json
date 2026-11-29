@@ -1,0 +1,24 @@
+{
+  "inputs": [
+    {
+      "path": "/Users/derekyao/Downloads/774_Dim_Red_Project/project3_multimodal_agent/data/pbmc_multiome.h5",
+      "sha256": "03f946fc11984e6d4e8bf9a5d5904654c3d8b6b5776e08b7962796a9cb81c48d",
+      "kind": "rna"
+    },
+    {
+      "path": "/Users/derekyao/Downloads/774_Dim_Red_Project/project3_multimodal_agent/data/pbmc_multiome.h5",
+      "sha256": "03f946fc11984e6d4e8bf9a5d5904654c3d8b6b5776e08b7962796a9cb81c48d",
+      "kind": "atac"
+    }
+  ],
+  "python": "3.13.2",
+  "platform": "macOS-15.3.2-arm64-arm-64bit-Mach-O",
+  "versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0",
+    "pillow": "13.0.0",
+    "h5py": "3.16.0"
+  }
+}

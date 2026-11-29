@@ -1,0 +1,161 @@
+{
+  "dataset": "ROCOv2 CPU subset",
+  "objective": "Learn paired representations for bidirectional image-caption retrieval",
+  "seed": 42,
+  "schema_version": "2.0",
+  "selected_candidate": "cnn_tfidf_contrastive",
+  "selected_method": "contrastive",
+  "selected_configuration": {
+    "id": "cnn_tfidf_contrastive",
+    "method": "contrastive",
+    "reason": "A small CNN can learn local radiographic patterns from the supplied grayscale pixels, while a linear text encoder limits capacity on only 360 pairs. Pure InfoNCE directly targets paired retrieval without allocating capacity to reconstructing pixels or frequent caption terms. Training from scratch avoids pretrained models; limited data and low image resolution may constrain generalization.",
+    "preprocessing": [
+      {
+        "name": "image",
+        "method": "image_pixels",
+        "features": 0,
+        "components": 0,
+        "standardize": false,
+        "ngram": 1,
+        "reason": "Preserve the decoded 32x32 spatial grid and [0,1] intensities required by the CNN; no fitted image transformation is needed."
+      },
+      {
+        "name": "caption",
+        "method": "tfidf",
+        "features": 1000,
+        "components": 0,
+        "standardize": false,
+        "ngram": 1,
+        "reason": "Training-only unigram TF-IDF provides a sparse, modest-width caption representation. Unigrams reduce vocabulary fragmentation relative to bigrams on this small corpus. Do not silently reduce the requested width if the fitted vocabulary is insufficient."
+      }
+    ],
+    "encoders": [
+      {
+        "name": "image",
+        "architecture": "cnn",
+        "hidden_dim": 64,
+        "reason": "The implemented two-convolution encoder supplies spatial inductive bias with a modest hidden projection for CPU training."
+      },
+      {
+        "name": "caption",
+        "architecture": "linear",
+        "hidden_dim": 0,
+        "reason": "A single learned projection keeps the sparse text branch low capacity; an MLP would add flexibility but increase overfitting risk."
+      }
+    ],
+    "fusion": {
+      "method": "mean",
+      "reason": "Mean fusion gives a compact 32-dimensional joint representation while retrieval still compares the two separate view embeddings."
+    },
+    "latent_dim": 32,
+    "training": {
+      "epochs": 35,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "weight_decay": 0.001,
+      "patience": 7,
+      "temperature": 0.15,
+      "reconstruction_weight": 0,
+      "alignment_weight": 0,
+      "supervised_weight": 0
+    }
+  },
+  "validation_selection_score": 0.07083333333333333,
+  "selection_metric": "validation mean bidirectional R@1",
+  "planner_backend": "codex_cli_chatgpt",
+  "planner_execution": "live_codex",
+  "scientific_revision_rounds": 1,
+  "validation_review": {
+    "action": "revise",
+    "reason": "One additional candidate is justified as a controlled regularization test. The CNN achieved higher validation R@1 than the SVD baseline (0.07083 versus 0.05417), but its training loss fell from 0.902 at epoch 14 to 0.532 at epoch 21 without validation improvement. This suggests a generalization limit rather than insufficient training. Increase only CNN candidate weight decay tenfold; the small validation differences do not guarantee improvement."
+  },
+  "samples": {
+    "source": 600,
+    "used": 600,
+    "train": 360,
+    "validation": 120,
+    "test": 120
+  },
+  "retrieval": {
+    "a_to_b": {
+      "recall_at_1": 0.08333333333333333,
+      "recall_at_5": 0.25833333333333336,
+      "median_rank": 21.5
+    },
+    "b_to_a": {
+      "recall_at_1": 0.08333333333333333,
+      "recall_at_5": 0.25,
+      "median_rank": 19.5
+    },
+    "mean_recall_at_1": 0.08333333333333333,
+    "gallery_size": 120,
+    "chance_recall_at_1": 0.008333333333333333
+  },
+  "downstream": {
+    "clustering": {
+      "k": 2,
+      "selection": "Maximum validation silhouette over k=2,3,4,5,6,8",
+      "test_silhouette": 0.12051186710596085,
+      "test_cluster_counts": {
+        "0": 66,
+        "1": 54
+      },
+      "interpretation": "Exploratory embedding geometry; clusters are not validated cell types or diagnoses."
+    },
+    "cross_modal_prediction": {
+      "0_to_1": {
+        "normalized_mse": 0.9945856928825378,
+        "mse": 0.4972825348377228,
+        "train_mean_predictor_mse": 0.4999896287918091
+      },
+      "1_to_0": {
+        "normalized_mse": 1.001108169555664,
+        "mse": 0.7911020517349243,
+        "train_mean_predictor_mse": 0.7902263402938843
+      },
+      "mean_normalized_mse": 0.997846931219101
+    }
+  },
+  "controls": {
+    "untrained_encoder_retrieval": {
+      "a_to_b": {
+        "recall_at_1": 0.008333333333333333,
+        "recall_at_5": 0.05,
+        "median_rank": 59.5
+      },
+      "b_to_a": {
+        "recall_at_1": 0.025,
+        "recall_at_5": 0.05,
+        "median_rank": 57.0
+      },
+      "mean_recall_at_1": 0.016666666666666666,
+      "gallery_size": 120,
+      "chance_recall_at_1": 0.008333333333333333
+    },
+    "shuffled_pair_retrieval": {
+      "a_to_b": {
+        "recall_at_1": 0.016666666666666666,
+        "recall_at_5": 0.06666666666666667,
+        "median_rank": 66.5
+      },
+      "b_to_a": {
+        "recall_at_1": 0.008333333333333333,
+        "recall_at_5": 0.058333333333333334,
+        "median_rank": 67.0
+      },
+      "mean_recall_at_1": 0.0125,
+      "gallery_size": 120,
+      "chance_recall_at_1": 0.008333333333333333
+    }
+  },
+  "prediction_target_domain": "fixed_reference_v1: shared training-fitted standardized SVD features",
+  "elapsed_seconds": 51.837451375002274,
+  "limitations": [
+    "One validation review with at most one revised candidate.",
+    "Single split/seed; no statistical or clinical validity is established.",
+    "Small CPU encoders trained from scratch; no pretrained foundation model.",
+    "Exact duplicate content and supplied groups are split together; absent patient/study groups remain a limitation.",
+    "Cross-modal prediction concerns fixed reduced reference features, not raw measurements.",
+    "Complete paired inputs and exactly two modalities are required."
+  ]
+}

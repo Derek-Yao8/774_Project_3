@@ -1,0 +1,4 @@
+{
+  "action": "revise",
+  "reason": "One additional candidate is justified as a controlled regularization test. The CNN achieved higher validation R@1 than the SVD baseline (0.07083 versus 0.05417), but its training loss fell from 0.902 at epoch 14 to 0.532 at epoch 21 without validation improvement. This suggests a generalization limit rather than insufficient training. Increase only CNN candidate weight decay tenfold; the small validation differences do not guarantee improvement."
+}

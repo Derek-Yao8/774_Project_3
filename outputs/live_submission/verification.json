@@ -1,0 +1,15 @@
+{
+  "checks": [
+    {
+      "dataset": 1,
+      "checkpoint_reproduces_embeddings": true,
+      "retrieval_metrics_match": true
+    },
+    {
+      "dataset": 2,
+      "checkpoint_reproduces_embeddings": true,
+      "retrieval_metrics_match": true
+    }
+  ],
+  "submission_report_pages": 4
+}

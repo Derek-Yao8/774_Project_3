@@ -1,0 +1,64 @@
+{
+  "schema_version": "2.0",
+  "status": "completed",
+  "stage": "completed",
+  "dataset_manifest": "/private/var/folders/4p/9zcjs4093jbd8bkl01fj1nhm0000gn/T/tmpa9fw7zcp/manifest.json",
+  "planner_backend": "codex_cli_chatgpt",
+  "seed": 42,
+  "max_epochs": 35,
+  "test_accessed": true,
+  "events": [
+    {
+      "stage": "starting",
+      "timestamp_utc": "2026-11-04T14:28:22.224748+00:00"
+    },
+    {
+      "stage": "inspection",
+      "timestamp_utc": "2026-11-04T14:28:22.225070+00:00"
+    },
+    {
+      "stage": "planning",
+      "timestamp_utc": "2026-11-04T14:28:23.184869+00:00"
+    },
+    {
+      "stage": "reference_preprocessing",
+      "timestamp_utc": "2026-11-04T14:28:48.983477+00:00"
+    },
+    {
+      "stage": "execution",
+      "timestamp_utc": "2026-11-04T14:28:49.094524+00:00"
+    },
+    {
+      "stage": "validation_review",
+      "timestamp_utc": "2026-11-04T14:28:53.955351+00:00"
+    },
+    {
+      "stage": "revision_execution",
+      "timestamp_utc": "2026-11-04T14:29:11.160245+00:00"
+    },
+    {
+      "stage": "evaluation",
+      "timestamp_utc": "2026-11-04T14:29:13.873673+00:00"
+    },
+    {
+      "stage": "reporting",
+      "timestamp_utc": "2026-11-04T14:29:14.244252+00:00"
+    },
+    {
+      "stage": "completed",
+      "timestamp_utc": "2026-11-04T14:29:14.421636+00:00"
+    }
+  ],
+  "scientific_revision_rounds": 1,
+  "artifacts": {
+    "profile": "inspection/profile.json",
+    "plan": "planning/modeling_plan.json",
+    "execution": "execution/execution_report.json",
+    "evaluation": "evaluation/results.json",
+    "representations": "execution/representations.npz",
+    "report": "generated_report.md"
+  },
+  "objective": "Learn paired representations for bidirectional image-caption retrieval",
+  "task": "retrieval",
+  "selected_candidate": "cnn_tfidf_contrastive"
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": "2.0",
+  "status": "completed",
+  "stage": "completed",
+  "dataset_manifest": "/private/var/folders/4p/9zcjs4093jbd8bkl01fj1nhm0000gn/T/tmp21l4yx_g/manifest.json",
+  "planner_backend": "codex_cli_chatgpt",
+  "seed": 42,
+  "max_epochs": 35,
+  "test_accessed": true,
+  "events": [
+    {
+      "stage": "starting",
+      "timestamp_utc": "2026-11-04T14:29:16.816352+00:00"
+    },
+    {
+      "stage": "inspection",
+      "timestamp_utc": "2026-11-04T14:29:16.816530+00:00"
+    },
+    {
+      "stage": "planning",
+      "timestamp_utc": "2026-11-04T14:29:25.634164+00:00"
+    },
+    {
+      "stage": "reference_preprocessing",
+      "timestamp_utc": "2026-11-04T14:30:10.376869+00:00"
+    },
+    {
+      "stage": "execution",
+      "timestamp_utc": "2026-11-04T14:30:11.117198+00:00"
+    },
+    {
+      "stage": "validation_review",
+      "timestamp_utc": "2026-11-04T14:30:13.690717+00:00"
+    },
+    {
+      "stage": "revision_execution",
+      "timestamp_utc": "2026-11-04T14:30:36.971370+00:00"
+    },
+    {
+      "stage": "evaluation",
+      "timestamp_utc": "2026-11-04T14:30:37.815866+00:00"
+    },
+    {
+      "stage": "reporting",
+      "timestamp_utc": "2026-11-04T14:30:38.354356+00:00"
+    },
+    {
+      "stage": "completed",
+      "timestamp_utc": "2026-11-04T14:30:38.576388+00:00"
+    }
+  ],
+  "scientific_revision_rounds": 1,
+  "artifacts": {
+    "profile": "inspection/profile.json",
+    "plan": "planning/modeling_plan.json",
+    "execution": "execution/execution_report.json",
+    "evaluation": "evaluation/results.json",
+    "representations": "execution/representations.npz",
+    "report": "generated_report.md"
+  },
+  "objective": "Discover joint RNA/ATAC structure and predict paired modalities without cell-type labels",
+  "task": "clustering",
+  "selected_candidate": "aligned_linear"
+}

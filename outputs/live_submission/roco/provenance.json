@@ -1,0 +1,25 @@
+{
+  "inputs": [
+    {
+      "path": "/Users/derekyao/Downloads/774_Dim_Red_Project/project3_multimodal_agent/data/roco/pairs.json",
+      "sha256": "f46984fe4905370f8a5f292b8598ea092802c471c6b64ff9dd8d8e5431084da9",
+      "kind": "image",
+      "image_content_digest": "ad503a4443148d7c2b7a21992fa5f05c5089abb90e2c9dda23655ef5e7a8b369"
+    },
+    {
+      "path": "/Users/derekyao/Downloads/774_Dim_Red_Project/project3_multimodal_agent/data/roco/pairs.json",
+      "sha256": "f46984fe4905370f8a5f292b8598ea092802c471c6b64ff9dd8d8e5431084da9",
+      "kind": "text"
+    }
+  ],
+  "python": "3.13.2",
+  "platform": "macOS-15.3.2-arm64-arm-64bit-Mach-O",
+  "versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0",
+    "pillow": "13.0.0",
+    "h5py": "3.16.0"
+  }
+}

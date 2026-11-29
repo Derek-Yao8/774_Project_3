@@ -1,0 +1,32 @@
+[
+  {
+    "kind": "image",
+    "specification": {
+      "name": "image",
+      "method": "image_svd",
+      "features": 0,
+      "components": 64,
+      "standardize": true,
+      "ngram": 1,
+      "reason": "Training-fitted rank-64 image SVD compresses 1024 pixels, with rank below both image width and 360 training samples. Standardization balances retained feature scales, although it can increase the influence of low-variance variation."
+    },
+    "output_dim": 64,
+    "fit_on": "training partition only",
+    "selected_feature_positions": []
+  },
+  {
+    "kind": "text",
+    "specification": {
+      "name": "caption",
+      "method": "tfidf_svd",
+      "features": 1000,
+      "components": 64,
+      "standardize": true,
+      "ngram": 1,
+      "reason": "Training-only unigram TF-IDF followed by rank-64 SVD gives a dense low-rank text representation; the rank is below the requested vocabulary width and sample count. Standardization balances scales. An insufficient fitted vocabulary must fail explicitly rather than resize."
+    },
+    "output_dim": 64,
+    "fit_on": "training partition only",
+    "selected_feature_positions": []
+  }
+]

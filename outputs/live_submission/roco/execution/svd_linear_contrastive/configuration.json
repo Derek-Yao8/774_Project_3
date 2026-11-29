@@ -1,0 +1,55 @@
+{
+  "id": "svd_linear_contrastive",
+  "method": "contrastive",
+  "reason": "A compact linear baseline tests whether broad image variation and caption co-occurrence suffice without learning convolutions. SVD reduces optimization cost and parameter count, but may discard subtle image findings or rare clinical terms because it preserves variance rather than paired relevance. Use the same retrieval selection metric as the CNN candidate.",
+  "preprocessing": [
+    {
+      "name": "image",
+      "method": "image_svd",
+      "features": 0,
+      "components": 64,
+      "standardize": true,
+      "ngram": 1,
+      "reason": "Training-fitted rank-64 image SVD compresses 1024 pixels, with rank below both image width and 360 training samples. Standardization balances retained feature scales, although it can increase the influence of low-variance variation."
+    },
+    {
+      "name": "caption",
+      "method": "tfidf_svd",
+      "features": 1000,
+      "components": 64,
+      "standardize": true,
+      "ngram": 1,
+      "reason": "Training-only unigram TF-IDF followed by rank-64 SVD gives a dense low-rank text representation; the rank is below the requested vocabulary width and sample count. Standardization balances scales. An insufficient fitted vocabulary must fail explicitly rather than resize."
+    }
+  ],
+  "encoders": [
+    {
+      "name": "image",
+      "architecture": "linear",
+      "hidden_dim": 0,
+      "reason": "A linear projection after SVD provides a low-capacity image baseline with inexpensive CPU optimization."
+    },
+    {
+      "name": "caption",
+      "architecture": "linear",
+      "hidden_dim": 0,
+      "reason": "A linear projection learns cross-modal alignment from compressed text features without an additional hidden layer."
+    }
+  ],
+  "fusion": {
+    "method": "mean",
+    "reason": "Mean fusion retains a compact 32-dimensional joint representation consistent with aligned views; retrieval uses separate embeddings."
+  },
+  "latent_dim": 32,
+  "training": {
+    "epochs": 35,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "weight_decay": 0.001,
+    "patience": 7,
+    "temperature": 0.15,
+    "reconstruction_weight": 0,
+    "alignment_weight": 0,
+    "supervised_weight": 0
+  }
+}

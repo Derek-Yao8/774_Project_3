@@ -1,0 +1,9 @@
+{
+  "version": "fixed_reference_v1",
+  "fit_on": "train",
+  "used_for": "Common cross-modal prediction targets, not candidate model inputs",
+  "modalities": [
+    "Top training-variance genes, library normalization to 10,000, log1p; training-fitted SVD (64 dimensions) and standardization",
+    "Top training-variance peaks, library-normalized TF-IDF with training IDF; training-fitted SVD (64 dimensions) and standardization"
+  ]
+}

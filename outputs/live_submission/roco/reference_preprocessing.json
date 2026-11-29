@@ -1,0 +1,9 @@
+{
+  "version": "fixed_reference_v1",
+  "fit_on": "train",
+  "used_for": "Common cross-modal prediction targets, not candidate model inputs",
+  "modalities": [
+    "EXIF correction, grayscale, resize 32x32, pixels / 255; training-fitted SVD (64 dimensions) and standardization",
+    "Training vocabulary, unigram/bigram sublinear TF-IDF, max 2000 terms; training-fitted SVD (64 dimensions) and standardization"
+  ]
+}

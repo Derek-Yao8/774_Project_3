@@ -1,0 +1,32 @@
+[
+  {
+    "kind": "image",
+    "specification": {
+      "name": "image",
+      "method": "image_pixels",
+      "features": 0,
+      "components": 0,
+      "standardize": false,
+      "ngram": 1,
+      "reason": "Preserve the decoded 32x32 spatial grid and [0,1] intensities required by the CNN; no fitted image transformation is needed."
+    },
+    "output_dim": 1024,
+    "fit_on": "training partition only",
+    "selected_feature_positions": []
+  },
+  {
+    "kind": "text",
+    "specification": {
+      "name": "caption",
+      "method": "tfidf",
+      "features": 1000,
+      "components": 0,
+      "standardize": false,
+      "ngram": 1,
+      "reason": "Training-only unigram TF-IDF provides a sparse, modest-width caption representation. Unigrams reduce vocabulary fragmentation relative to bigrams on this small corpus. Do not silently reduce the requested width if the fitted vocabulary is insufficient."
+    },
+    "output_dim": 1000,
+    "fit_on": "training partition only",
+    "selected_feature_positions": []
+  }
+]

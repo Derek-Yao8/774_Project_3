@@ -1,0 +1,32 @@
+[
+  {
+    "kind": "image",
+    "specification": {
+      "name": "image",
+      "method": "image_pixels",
+      "features": 0,
+      "components": 0,
+      "standardize": false,
+      "ngram": 1,
+      "reason": "Preserve the decoded 32x32 grayscale spatial grid and [0,1] intensities required by the CNN; retain the original preprocessing for a controlled comparison."
+    },
+    "output_dim": 1024,
+    "fit_on": "training partition only",
+    "selected_feature_positions": []
+  },
+  {
+    "kind": "text",
+    "specification": {
+      "name": "caption",
+      "method": "tfidf",
+      "features": 1000,
+      "components": 0,
+      "standardize": false,
+      "ngram": 1,
+      "reason": "Keep training-fitted unigram TF-IDF at the previously successful requested width. Unigrams limit fragmentation on 360 captions; insufficient vocabulary must fail explicitly without resizing."
+    },
+    "output_dim": 1000,
+    "fit_on": "training partition only",
+    "selected_feature_positions": []
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "name": "ROCOv2 CPU subset",
+  "objective": "Learn paired representations for bidirectional image-caption retrieval",
+  "task": "retrieval",
+  "source": "https://zenodo.org/records/8333645",
+  "modalities": [
+    {
+      "name": "image",
+      "kind": "image",
+      "path": "/Users/derekyao/Downloads/774_Dim_Red_Project/project3_multimodal_agent/data/roco/pairs.json",
+      "field": "image"
+    },
+    {
+      "name": "caption",
+      "kind": "text",
+      "path": "/Users/derekyao/Downloads/774_Dim_Red_Project/project3_multimodal_agent/data/roco/pairs.json",
+      "field": "text"
+    }
+  ],
+  "total_source_samples": 600,
+  "used_samples": 600
+}

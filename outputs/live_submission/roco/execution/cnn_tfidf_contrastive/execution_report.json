@@ -1,0 +1,531 @@
+{
+  "candidate_id": "cnn_tfidf_contrastive",
+  "method": "contrastive",
+  "configuration": {
+    "id": "cnn_tfidf_contrastive",
+    "method": "contrastive",
+    "reason": "A small CNN can learn local radiographic patterns from the supplied grayscale pixels, while a linear text encoder limits capacity on only 360 pairs. Pure InfoNCE directly targets paired retrieval without allocating capacity to reconstructing pixels or frequent caption terms. Training from scratch avoids pretrained models; limited data and low image resolution may constrain generalization.",
+    "preprocessing": [
+      {
+        "name": "image",
+        "method": "image_pixels",
+        "features": 0,
+        "components": 0,
+        "standardize": false,
+        "ngram": 1,
+        "reason": "Preserve the decoded 32x32 spatial grid and [0,1] intensities required by the CNN; no fitted image transformation is needed."
+      },
+      {
+        "name": "caption",
+        "method": "tfidf",
+        "features": 1000,
+        "components": 0,
+        "standardize": false,
+        "ngram": 1,
+        "reason": "Training-only unigram TF-IDF provides a sparse, modest-width caption representation. Unigrams reduce vocabulary fragmentation relative to bigrams on this small corpus. Do not silently reduce the requested width if the fitted vocabulary is insufficient."
+      }
+    ],
+    "encoders": [
+      {
+        "name": "image",
+        "architecture": "cnn",
+        "hidden_dim": 64,
+        "reason": "The implemented two-convolution encoder supplies spatial inductive bias with a modest hidden projection for CPU training."
+      },
+      {
+        "name": "caption",
+        "architecture": "linear",
+        "hidden_dim": 0,
+        "reason": "A single learned projection keeps the sparse text branch low capacity; an MLP would add flexibility but increase overfitting risk."
+      }
+    ],
+    "fusion": {
+      "method": "mean",
+      "reason": "Mean fusion gives a compact 32-dimensional joint representation while retrieval still compares the two separate view embeddings."
+    },
+    "latent_dim": 32,
+    "training": {
+      "epochs": 35,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "weight_decay": 0.001,
+      "patience": 7,
+      "temperature": 0.15,
+      "reconstruction_weight": 0,
+      "alignment_weight": 0,
+      "supervised_weight": 0
+    }
+  },
+  "best_validation_score": 0.07083333333333333,
+  "best_epoch": 14,
+  "epochs_run": 21,
+  "seed": 42,
+  "history": [
+    {
+      "epoch": 1,
+      "training_loss": 4.214887460072835,
+      "validation_score": 0.008333333333333333,
+      "loss_components": {
+        "contrastive": 4.214887460072835,
+        "reconstruction": 0.0,
+        "alignment": 0.0,
+        "supervised": 0.0
+      },
+      "optimizer_steps": 6,
+      "batch_sizes": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        40
+      ]
+    },
+    {
+      "epoch": 2,
+      "training_loss": 4.079170107841492,
+      "validation_score": 0.020833333333333332,
+      "loss_components": {
+        "contrastive": 4.079170107841492,
+        "reconstruction": 0.0,
+        "alignment": 0.0,
+        "supervised": 0.0
+      },
+      "optimizer_steps": 6,
+      "batch_sizes": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        40
+      ]
+    },
+    {
+      "epoch": 3,
+      "training_loss": 3.9188472827275596,
+      "validation_score": 0.008333333333333333,
+      "loss_components": {
+        "contrastive": 3.9188472827275596,
+        "reconstruction": 0.0,
+        "alignment": 0.0,
+        "supervised": 0.0
+      },
+      "optimizer_steps": 6,
+      "batch_sizes": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        40
+      ]
+    },
+    {
+      "epoch": 4,
+      "training_loss": 3.666531960169474,
+      "validation_score": 0.0125,
+      "loss_components": {
+        "contrastive": 3.666531960169474,
+        "reconstruction": 0.0,
+        "alignment": 0.0,
+        "supervised": 0.0
+      },
+      "optimizer_steps": 6,
+      "batch_sizes": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        40
+      ]
+    },
+    {
+      "epoch": 5,
+      "training_loss": 3.3875180085500083,
+      "validation_score": 0.020833333333333336,
+      "loss_components": {
+        "contrastive": 3.3875180085500083,
+        "reconstruction": 0.0,
+        "alignment": 0.0,
+        "supervised": 0.0
+      },
+      "optimizer_steps": 6,
+      "batch_sizes": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        40
+      ]
+    },
+    {
+      "epoch": 6,
+      "training_loss": 3.0171101490656533,
+      "validation_score": 0.020833333333333336,
+      "loss_components": {
+        "contrastive": 3.0171101490656533,
+        "reconstruction": 0.0,
+        "alignment": 0.0,
+        "supervised": 0.0
+      },
+      "optimizer_steps": 6,
+      "batch_sizes": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        40
+      ]
+    },
+    {
+      "epoch": 7,
+      "training_loss": 2.538950781027476,
+      "validation_score": 0.04166666666666667,
+      "loss_components": {
+        "contrastive": 2.538950781027476,
+        "reconstruction": 0.0,
+        "alignment": 0.0,
+        "supervised": 0.0
+      },
+      "optimizer_steps": 6,
+      "batch_sizes": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        40
+      ]
+    },
+    {
+      "epoch": 8,
+      "training_loss": 2.149716337521871,
+      "validation_score": 0.025,
+      "loss_components": {
+        "contrastive": 2.149716337521871,
+        "reconstruction": 0.0,
+        "alignment": 0.0,
+        "supervised": 0.0
+      },
+      "optimizer_steps": 6,
+      "batch_sizes": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        40
+      ]
+    },
+    {
+      "epoch": 9,
+      "training_loss": 1.8167707125345867,
+      "validation_score": 0.037500000000000006,
+      "loss_components": {
+        "contrastive": 1.8167707125345867,
+        "reconstruction": 0.0,
+        "alignment": 0.0,
+        "supervised": 0.0
+      },
+      "optimizer_steps": 6,
+      "batch_sizes": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        40
+      ]
+    },
+    {
+      "epoch": 10,
+      "training_loss": 1.583820064862569,
+      "validation_score": 0.06666666666666667,
+      "loss_components": {
+        "contrastive": 1.583820064862569,
+        "reconstruction": 0.0,
+        "alignment": 0.0,
+        "supervised": 0.0
+      },
+      "optimizer_steps": 6,
+      "batch_sizes": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        40
+      ]
+    },
+    {
+      "epoch": 11,
+      "training_loss": 1.3520257671674092,
+      "validation_score": 0.058333333333333334,
+      "loss_components": {
+        "contrastive": 1.3520257671674092,
+        "reconstruction": 0.0,
+        "alignment": 0.0,
+        "supervised": 0.0
+      },
+      "optimizer_steps": 6,
+      "batch_sizes": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        40
+      ]
+    },
+    {
+      "epoch": 12,
+      "training_loss": 1.1826221346855164,
+      "validation_score": 0.05,
+      "loss_components": {
+        "contrastive": 1.1826221346855164,
+        "reconstruction": 0.0,
+        "alignment": 0.0,
+        "supervised": 0.0
+      },
+      "optimizer_steps": 6,
+      "batch_sizes": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        40
+      ]
+    },
+    {
+      "epoch": 13,
+      "training_loss": 1.0516552825768788,
+      "validation_score": 0.05,
+      "loss_components": {
+        "contrastive": 1.0516552825768788,
+        "reconstruction": 0.0,
+        "alignment": 0.0,
+        "supervised": 0.0
+      },
+      "optimizer_steps": 6,
+      "batch_sizes": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        40
+      ]
+    },
+    {
+      "epoch": 14,
+      "training_loss": 0.9023725390434265,
+      "validation_score": 0.07083333333333333,
+      "loss_components": {
+        "contrastive": 0.9023725390434265,
+        "reconstruction": 0.0,
+        "alignment": 0.0,
+        "supervised": 0.0
+      },
+      "optimizer_steps": 6,
+      "batch_sizes": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        40
+      ]
+    },
+    {
+      "epoch": 15,
+      "training_loss": 0.8276536266009012,
+      "validation_score": 0.06666666666666667,
+      "loss_components": {
+        "contrastive": 0.8276536266009012,
+        "reconstruction": 0.0,
+        "alignment": 0.0,
+        "supervised": 0.0
+      },
+      "optimizer_steps": 6,
+      "batch_sizes": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        40
+      ]
+    },
+    {
+      "epoch": 16,
+      "training_loss": 0.7333881308635076,
+      "validation_score": 0.06666666666666667,
+      "loss_components": {
+        "contrastive": 0.7333881308635076,
+        "reconstruction": 0.0,
+        "alignment": 0.0,
+        "supervised": 0.0
+      },
+      "optimizer_steps": 6,
+      "batch_sizes": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        40
+      ]
+    },
+    {
+      "epoch": 17,
+      "training_loss": 0.6997704207897186,
+      "validation_score": 0.06666666666666667,
+      "loss_components": {
+        "contrastive": 0.6997704207897186,
+        "reconstruction": 0.0,
+        "alignment": 0.0,
+        "supervised": 0.0
+      },
+      "optimizer_steps": 6,
+      "batch_sizes": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        40
+      ]
+    },
+    {
+      "epoch": 18,
+      "training_loss": 0.6577560504277548,
+      "validation_score": 0.06666666666666667,
+      "loss_components": {
+        "contrastive": 0.6577560504277548,
+        "reconstruction": 0.0,
+        "alignment": 0.0,
+        "supervised": 0.0
+      },
+      "optimizer_steps": 6,
+      "batch_sizes": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        40
+      ]
+    },
+    {
+      "epoch": 19,
+      "training_loss": 0.5956867138544718,
+      "validation_score": 0.07083333333333333,
+      "loss_components": {
+        "contrastive": 0.5956867138544718,
+        "reconstruction": 0.0,
+        "alignment": 0.0,
+        "supervised": 0.0
+      },
+      "optimizer_steps": 6,
+      "batch_sizes": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        40
+      ]
+    },
+    {
+      "epoch": 20,
+      "training_loss": 0.5685519576072693,
+      "validation_score": 0.06666666666666667,
+      "loss_components": {
+        "contrastive": 0.5685519576072693,
+        "reconstruction": 0.0,
+        "alignment": 0.0,
+        "supervised": 0.0
+      },
+      "optimizer_steps": 6,
+      "batch_sizes": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        40
+      ]
+    },
+    {
+      "epoch": 21,
+      "training_loss": 0.5316372116406759,
+      "validation_score": 0.06666666666666667,
+      "loss_components": {
+        "contrastive": 0.5316372116406759,
+        "reconstruction": 0.0,
+        "alignment": 0.0,
+        "supervised": 0.0
+      },
+      "optimizer_steps": 6,
+      "batch_sizes": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        40
+      ]
+    }
+  ],
+  "optimizer": {
+    "name": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.001
+  },
+  "fusion": "mean",
+  "input_dims": [
+    1024,
+    1000
+  ],
+  "parameter_count": 138536,
+  "test_accessed": false,
+  "selection_targets": "frozen shared reference features",
+  "status": "success",
+  "preprocessing": [
+    {
+      "kind": "image",
+      "specification": {
+        "name": "image",
+        "method": "image_pixels",
+        "features": 0,
+        "components": 0,
+        "standardize": false,
+        "ngram": 1,
+        "reason": "Preserve the decoded 32x32 spatial grid and [0,1] intensities required by the CNN; no fitted image transformation is needed."
+      },
+      "output_dim": 1024,
+      "fit_on": "training partition only",
+      "selected_feature_positions": []
+    },
+    {
+      "kind": "text",
+      "specification": {
+        "name": "caption",
+        "method": "tfidf",
+        "features": 1000,
+        "components": 0,
+        "standardize": false,
+        "ngram": 1,
+        "reason": "Training-only unigram TF-IDF provides a sparse, modest-width caption representation. Unigrams reduce vocabulary fragmentation relative to bigrams on this small corpus. Do not silently reduce the requested width if the fitted vocabulary is insufficient."
+      },
+      "output_dim": 1000,
+      "fit_on": "training partition only",
+      "selected_feature_positions": []
+    }
+  ]
+}

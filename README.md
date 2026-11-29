@@ -84,24 +84,24 @@ compatibility rules, supported transformations, and validation limits.
 
 The AI can select:
 
-- image pixels/SVD; text TF-IDF/SVD and vocabulary/ngram settings; RNA
-  library-log or log-count transformations; count/binary ATAC TF-IDF; feature
-  counts, optional SVD, and train-fitted standardization;
-- linear, MLP, or compatible image-CNN encoders and hidden/latent dimensions;
-- normalized mean or concatenated joint representations;
+- image pixels/SVD, text TF-IDF/SVD and vocabulary/ngram settings, RNA
+  library-log or log-count transformations, count/binary ATAC TF-IDF, feature
+  counts, optional SVD, and train-fitted standardization,
+- linear, MLP, or compatible image-CNN encoders and hidden/latent dimensions,
+- normalized mean or concatenated joint representations,
 - paired contrastive, contrastive/reconstruction, aligned-autoencoder, or labeled
-  paired-contrastive/classification objectives;
+  paired-contrastive/classification objectives,
 - epoch ceiling, batch size, learning rate, weight decay, early-stopping patience,
   temperature, and method-relevant loss weights.
 
-The catalog is bounded. Image decoding is fixed to EXIF-corrected 32x32 grayscale;
+The catalog is bounded. Image decoding is fixed to EXIF-corrected 32x32 grayscale,
 pretrained foundation-model fine-tuning and missing-view fusion are unsupported.
 All fitted quantities use training observations. For fair comparison across
 preprocessors, cross-modal validation uses a common, frozen reference target
 space. Candidate reconstruction losses in different spaces never select winners.
 
 A rejected/invalid response cannot silently become a policy plan. One response
-repair is permitted; repairing JSON/scientific compatibility is not a scientific
+repair is permitted. Repairing JSON/scientific compatibility is not a scientific
 revision after seeing training results. Injected testing backends are labeled as
 such and are never reported as live model calls.
 
@@ -134,7 +134,7 @@ See [workflow implementation](docs/pipeline_implementation.md) and
 ## Provide your own data
 
 A manifest contains `name`, `objective`, optional `task`, and exactly two ordered
-`modalities`; paths are relative to the manifest. Supported kinds are `image`,
+`modalities`. paths are relative to the manifest. Supported kinds are `image`,
 `text`, `rna`, `atac`, and `tabular`. Numeric NPZ inputs contain a sample-by-feature
 array `X` and identical ordered unique `ids` in both views. RNA/ATAC require
 nonnegative counts. Standard 10x H5 files support `feature_type` selection.

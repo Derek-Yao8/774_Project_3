@@ -12,7 +12,7 @@ The architecture separates scientific planning from numerical execution. A ChatG
 | Planning | Codex selects preprocessing, encoders, fusion, objectives, and settings. Python checks compatibility. |
 | Execution | CPU training saves fitted preprocessing, checkpoints, and validation histories. |
 | Review and revision | Codex reviews validation evidence and can propose one changed candidate. |
-| Evaluation and reporting | Python selects the best validation candidate, computes test metrics, and assembles reports. |
+| Evaluation and reporting | Python selects by validation and computes test metrics; AI interprets frozen results for reports. |
 
 ## Input inspection and preprocessing
 
@@ -22,7 +22,7 @@ The planner selects preprocessing appropriate to each modality, including image 
 
 ## Tools and execution
 
-The primary package puts inspection, planning, preprocessing, execution, training, evaluation, and reporting into separate categories. The planner adapter, strict response-validation conventions, command-line layout, and execution records were adapted from Projects 1 and 2. Project 3 has paired encoders, multimodal losses, fusion, and evaluation tools. Python, PyTorch, NumPy, SciPy, scikit-learn, Pillow, h5py, Matplotlib, and ReportLab are used for the workflow. Codex is used for planning. The exact reproducibility of the underlying model version is limited because the adapter does not have a model identifier.
+The primary package puts inspection, planning, preprocessing, execution, training, evaluation, and reporting into separate categories. The planner adapter, strict response-validation conventions, command-line layout, and execution records were adapted from Projects 1 and 2. Project 3 has paired encoders, multimodal losses, fusion, and evaluation tools. Python, PyTorch, NumPy, SciPy, scikit-learn, Pillow, h5py, Matplotlib, and ReportLab are used for the workflow. Codex is used for planning and final result interpretation. The exact reproducibility of the underlying model version is limited because the adapter does not have a model identifier.
 
 ## 2. How the agent makes modeling decisions
 
@@ -50,7 +50,7 @@ For matching observations across modalities (retrieval), models are compared by 
 
 All candidates use shared, train-fitted reference targets which allow for comparable prediction scores across preprocessing choices. Reconstruction training losses from different feature spaces do not select the winner. After model selection, the dataset undergoes retrieval, cross-modal prediction, and k-means clustering using the learned representations. The number of clusters is selected by comparing cluster separation on validation data. Separation is then evaluated on test data, while identifying the clusters as biological groups requires additional evidence.
 
-Untrained encoders and shuffled pairs provide retrieval controls. Saved outputs include embeddings, cluster assignments, metrics, fitted preprocessors, checkpoints, and reports.
+After evaluation, a reporting-only AI review interprets saved metrics, controls, candidate comparisons, and limitations, with checked evidence references. It cannot change models or scores. This review was added to the saved experiments without retraining. Untrained encoders and shuffled pairs provide retrieval controls. Saved outputs include embeddings, cluster assignments, metrics, fitted preprocessors, checkpoints, and reports.
 
 ## 5. Experimental design and results
 

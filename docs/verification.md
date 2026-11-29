@@ -1,10 +1,10 @@
 # Verification of the current agent
 
-Checks refreshed on November 28, 2026.
+Checks refreshed on November 29, 2026.
 
 ## Automated checks
 
-All 36 unit and integration tests pass. They exercise preprocessing, compatible
+All 40 unit and integration tests pass. They exercise preprocessing, compatible
 plan validation, loss settings, architectures, early stopping, checkpoint
 reloads, and complete injected-planner runs with stop and revise decisions.
 The test count and scope are saved in [test_results.json](test_results.json).
@@ -27,7 +27,8 @@ and one scientific revision. Training ran locally on CPU.
 Plans, validation evidence, revision decisions, training histories, checkpoints,
 representations, and metrics are in
 [the live-run directory](../outputs/live_submission).
-The main report has four pages and each dataset report has two pages.
+The main report has four pages; each dataset report has three pages including
+a final AI interpretation.
 
 ## Reproducibility boundaries
 
@@ -46,3 +47,8 @@ access for planning, and downloaded data. Interrupted runs preserve their
 evidence and require a fresh output directory to restart.
 
 Additional regression checks verify winning, tied, and failed revisions, saved winner artifacts, analytic bidirectional ridge prediction errors, and constant-target behavior. Single-feature ridge outputs are reshaped to match target arrays before error calculation.
+
+On November 29, both saved experiments received live reporting-only AI interpretations
+without retraining. Structure and evidence references were validated, and the prose
+was reviewed against the recorded metrics. Earlier failed reporting attempts are
+preserved separately. Model checkpoints, embeddings, and numerical results were unchanged.

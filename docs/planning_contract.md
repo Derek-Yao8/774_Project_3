@@ -113,3 +113,13 @@ No second scientific revision is requested. Review artifacts include
 
 The completed experiments reuse a previously examined split protocol.
 Evaluation supports exploratory performance claims on these subsets.
+
+## Final interpretation boundary
+
+After selection and test evaluation, a separate reporting-only AI call receives
+saved results, candidate comparisons, preprocessing, and the plan. Four findings
+cover the objective, model comparison, downstream results, and limitations. Each
+requires valid JSON-pointer evidence references. One structural repair is allowed.
+No returned field can change a model or metric. Reference validation checks that
+evidence exists, not that every prose claim logically follows from it. Failures
+are saved and the generated report explicitly identifies its template fallback.

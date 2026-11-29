@@ -183,3 +183,20 @@ Edit [report.md](report.md), then run:
 ```
 
 The renderer preserves explicit page breaks and checks the four-page limit. Review the rendered PDF after edits.
+
+## Final AI interpretation
+
+The current AI pipeline interprets final results after model selection and test
+evaluation. The reporting-only reviewer explains objective performance, candidate
+comparisons, downstream findings, and limitations using saved evidence. Its inputs,
+responses, evidence references, and status are recorded in `interpretation/`.
+It cannot change training or selection. If unavailable, the report labels its
+rule-based fallback. Existing saved runs can be interpreted without retraining:
+
+```bash
+.venv/bin/python scripts/interpret_saved.py --results-root outputs/live_submission
+```
+
+Completed interpretations are reused. `--retry-failed` archives failed attempts
+before retrying. The submitted runs received this final review after their original
+experiments; their measured outputs are unchanged.

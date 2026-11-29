@@ -40,7 +40,15 @@ Cross-modal prediction: mean normalized MSE 0.9978 (below 1 beats a training-mea
 
 ## Interpretation
 
-The selected encoder improves paired retrieval over the untrained control on this split. No statistical significance is claimed from a single small test set. Cross-modal prediction improves on the training-mean baseline in reduced feature space. Embedding separation and silhouette alone cannot establish biological validity.
+The objective on the ROCOv2 CPU subset was to learn paired representations that retrieve captions from images and images from captions. On the held-out test gallery of 120 pairs, recall at rank 1 was 8.33% in each direction, above random chance at 0.83% and the mean recall of the untrained and shuffled-pair controls at 1.67% and 1.25%, respectively. Absolute matching accuracy remained low. Recall at rank 5 was 25.83% for image-to-caption retrieval and 25.00% for caption-to-image retrieval.
+
+The original CNN–TF-IDF contrastive candidate was selected with a validation mean bidirectional R@1 of 0.07083, ahead of the linear SVD baseline at 0.05417. The candidates differed in both preprocessing and encoder architecture, so the score gap cannot be attributed to either change alone. The revision increased weight decay from 0.001 to 0.01 and matched the original at 0.07083, yielding no improvement on the selection metric.
+
+Cross-modal prediction targeted fixed, standardized SVD features fitted on the training partition. Normalized MSE was 0.9946 from image to caption and 1.0011 from caption to image, so prediction was slightly better than the training-mean baseline in one direction and slightly worse in the other. The mean of 0.9978 indicates essentially baseline-level prediction in the reduced feature space. Validation silhouette selected two clusters. Their test counts were 66 and 54, and a test silhouette of 0.121 indicates weak separation in the embedding space.
+
+The experiment used one split and seed 42, with 360 training pairs and 120 pairs each for validation and test. Exact duplicates were kept together during splitting, but missing patient and study grouping leaves independence at those levels unverified. The reported differences are descriptive for this split, and their stability across other splits and seeds remains unknown.
+
+AI-generated interpretation of frozen results; no model selection or training changes were made.
 
 ## Limitations
 
@@ -58,7 +66,7 @@ Complete paired inputs and exactly two modalities are required.
 
 ## Joint embedding
 
-![Embedding](roco/embedding.png)
+![Embedding](embedding.png)
 
 ## Reproducibility
 

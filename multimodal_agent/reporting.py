@@ -24,6 +24,7 @@ def plot_embedding(z,clusters,splits,path):
 def write_pdf(path,title,sections):
     styles=getSampleStyleSheet();styles['BodyText'].fontSize=9;styles['BodyText'].leading=12
     styles['Title'].textColor=colors.HexColor('#17364b')
+    styles['Heading2'].keepWithNext=True
     story=[Paragraph(html.escape(title),styles['Title']),Spacer(1,10)]
     for heading,text in sections:
         if heading=='PAGEBREAK': story.append(PageBreak());continue
@@ -79,11 +80,20 @@ def generate_report(out,cfg,plan,r,candidates,preprocessing):
         preprocessing=[{'modality':p['specification']['name'],
                         'steps':f"{p['specification']['method']}, producing {p['output_dim']} features. "
                                 +p['specification']['reason']} for p in preprocessing]
+    narrative = interpretation(r)
+    interpretation_path = out/'interpretation'/'interpretation.json'
+    if interpretation_path.exists():
+        record = json.loads(interpretation_path.read_text())
+        if record['status'] == 'completed':
+            narrative = '\n\n'.join(item['text'] for item in record['findings'])
+            narrative += '\n\nAI-generated interpretation of frozen results; no model selection or training changes were made.'
+        else:
+            narrative += '\n\nAI interpretation unavailable; this is a rule-based summary. See interpretation/status.json.'
     sections=[('Objective and data',cfg['objective']+'\n\nSource: '+cfg.get('source','user-supplied')),
        ('Agent decisions',plan['reason']+'\n\n'+plan['encoder']+'\n\n'+plan['foundation_models']),
        ('Preprocessing','\n\n'.join(p['modality']+': '+p['steps'] for p in preprocessing)),
        ('Validation experiments','\n\n'.join(f"{c.get('candidate_id',c['method'])} ({c['method']}): "+(f"best validation score {c['best_validation_score']:.4f}, epoch {c['best_epoch']}" if c['status']=='success' else c['error']) for c in candidates)),
-       ('Held-out quantitative and downstream findings',metric_text(r)),('Interpretation',interpretation(r)),
+       ('Held-out quantitative and downstream findings',metric_text(r)),('Interpretation',narrative),
        ('PAGEBREAK',''),('Limitations','\n\n'.join(r['limitations'])),('Joint embedding',out/'embedding.png'),
        ('Reproducibility','The source hashes, dependency versions, immutable split IDs, candidate histories, preprocessing objects, model checkpoint, and per-sample embeddings are saved beside this report. Only load trusted pickle/checkpoint files.')]
     if plan.get('schema_version')=='2.0':

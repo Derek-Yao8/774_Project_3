@@ -18,7 +18,9 @@ validated tool execution, evaluation, and reporting.
 7. After final selection, the winner transforms test observations. `evaluation.py`
    computes cross-modal prediction and clustering, plus classification when labels
    exist. Retrieval is evaluated in both directions.
-8. `reporting.py` generates measured findings and the planner's reasoning.
+8. `interpretation.py` asks AI to interpret frozen final results, controls, candidate
+   comparisons, and preprocessing. It has reporting authority only.
+9. `reporting.py` combines measured findings with the validated AI narrative.
    `pipeline.json` records stages, completion or failure, and test-evaluation access.
 
 ## Decision boundaries
@@ -45,3 +47,9 @@ Exactly two complete paired modalities are required.
 - `results.json`, CSV files, and generated reports contain final analyses.
 
 See [verification](verification.md) for measured outcomes and verification scope.
+
+Final interpretation evidence, prompts, responses, and status are saved under
+`interpretation/`. Structure and evidence references are checked with one repair
+attempt. These checks do not prove every natural-language claim; AI narrative
+remains subject to review. An unavailable reviewer is recorded explicitly and
+the report uses a labeled rule-based summary, preserving computed results.

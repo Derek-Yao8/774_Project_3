@@ -1,0 +1,43 @@
+{
+  "findings": [
+    {
+      "topic": "objective",
+      "text": "The objective was to learn paired representations for bidirectional retrieval on the ROCOv2 CPU subset, so that an image could retrieve its paired caption and a caption could retrieve its paired image. In the 120-item test gallery, the correct match ranked first for 8.33% of queries in each direction. Mean R@1 exceeded random chance (0.83%), the untrained encoder control (1.67%), and the shuffled-pair control (1.25%). Absolute matching accuracy was modest. The correct match appeared in the top five for 25.83% of image queries and 25.00% of caption queries.",
+      "evidence": [
+        "/results/dataset",
+        "/results/objective",
+        "/results/retrieval",
+        "/results/controls"
+      ]
+    },
+    {
+      "topic": "comparison",
+      "text": "The original CNN\u2013TF-IDF contrastive candidate, cnn_tfidf_contrastive, was selected with a validation mean bidirectional R@1 of 0.07083, ahead of the SVD-linear contrastive baseline at 0.05417. That comparison changed both preprocessing and encoder architecture, so the score difference cannot isolate the contribution of either. The revision increased weight decay from 0.001 to 0.01 and tied the original at 0.07083, yielding no improvement on the selection metric.",
+      "evidence": [
+        "/results/selected_candidate",
+        "/results/selection_metric",
+        "/results/experiments/0",
+        "/results/experiments/1",
+        "/results/experiments/2"
+      ]
+    },
+    {
+      "topic": "downstream",
+      "text": "Cross-modal prediction targeted fixed standardized SVD features fitted on the training data. Relative to predicting the training mean, normalized MSE was 0.9946 from image to caption and 1.0011 in reverse. The mean of 0.9978 was effectively at baseline. Exploratory clustering used the validation silhouette to select two clusters. The test silhouette of 0.121 indicated weak separation, with 66 and 54 samples in the two clusters.",
+      "evidence": [
+        "/results/prediction_target_domain",
+        "/results/downstream/cross_modal_prediction",
+        "/results/downstream/clustering"
+      ]
+    },
+    {
+      "topic": "limitations",
+      "text": "The evaluation used one split and one seed (42), leaving performance variability across splits and seeds unmeasured. The splitting procedure kept exact duplicates and supplied groups together, but patient and study grouping was unavailable, so independence at those levels remains uncertain. The results describe retrieval on this subset using small CPU encoders trained from scratch, with statistical significance and clinical applicability unestablished.",
+      "evidence": [
+        "/results/seed",
+        "/results/samples",
+        "/results/limitations"
+      ]
+    }
+  ]
+}

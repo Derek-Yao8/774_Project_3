@@ -1,8 +1,8 @@
 {
-  "tests_run": 36,
+  "tests_run": 40,
   "failures": 0,
   "errors": 0,
   "successful": true,
-  "date": "2026-11-28",
-  "scope": "Unit and integration tests including deterministic winning, tied, and failed revisions and analytically checked cross-modal prediction metrics."
+  "date": "2026-11-29",
+  "scope": "Unit and integration tests including deterministic winning, tied, and failed revisions and analytically checked cross-modal prediction metrics. Final interpretation tests cover immutable results, evidence-reference repair, explicit failure, and rejection of model-change fields."
 }

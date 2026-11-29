@@ -1,0 +1,8 @@
+{
+  "status": "unavailable",
+  "evidence_sha256": "baf00f9789a2a147f3ef479eb9f6a0e7e4faf2cc32ea1c95d5f2c1ac43407534",
+  "authority": "reporting_only",
+  "test_results_visible": true,
+  "error_type": "PlannerError",
+  "error": "Codex failed (exit 1). See /Users/derekyao/Downloads/774_Dim_Red_Project/project3_multimodal_agent/outputs/live_submission/roco/interpretation/attempt_1/stderr.txt. No paid fallback."
+}

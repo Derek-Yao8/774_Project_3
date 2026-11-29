@@ -1,0 +1,43 @@
+{
+  "findings": [
+    {
+      "topic": "objective",
+      "text": "The goal was to discover shared RNA and ATAC structure and predict each paired modality from the other without cell-type labels in the 10x PBMC Multiome CPU subset. On the held-out test set, bidirectional mean recall at rank 1 was 2.50% in a gallery of 360, above random chance (0.28%), the untrained encoder control (0.56%), and the shuffled-pair control (0.69%). The embeddings captured some paired signal, but exact matching accuracy was low: median ranks were 33 and 40 in the two directions.",
+      "evidence": [
+        "/results/objective",
+        "/results/dataset",
+        "/results/retrieval",
+        "/results/controls"
+      ]
+    },
+    {
+      "topic": "comparison",
+      "text": "The original linear aligned autoencoder, aligned_linear, won with a validation score of \u22120.868705 at epoch 28, ahead of the nonlinear contrastive candidate at \u22120.875060. The score was negative mean cross-modal normalized MSE on frozen reference targets, so a larger score meant lower prediction error. Reducing the alignment weight from 1.0 to 0.1 yielded \u22120.905586 and worsened validation performance relative to the original. The initial candidates differed in encoder architecture, training objective, and regularization, so their ranking cannot isolate the contribution of any one setting.",
+      "evidence": [
+        "/results/selection_metric",
+        "/results/selected_candidate",
+        "/experiments/0",
+        "/experiments/1",
+        "/experiments/2"
+      ]
+    },
+    {
+      "topic": "downstream",
+      "text": "Test prediction beat the training-mean baseline in both directions on fixed, training-fitted standardized SVD features. Normalized MSE was 0.8343 for RNA to ATAC and 0.8983 for ATAC to RNA, averaging 0.8663. These errors describe prediction in the reduced feature spaces. Validation silhouette selected two clusters in the joint embedding. On test, the silhouette was 0.4035 and the clusters contained 152 and 208 cells. This separation describes exploratory embedding geometry, with no cell identities assigned.",
+      "evidence": [
+        "/results/prediction_target_domain",
+        "/results/downstream",
+        "/results/selected_configuration/preprocessing"
+      ]
+    },
+    {
+      "topic": "limitations",
+      "text": "The evaluation used one train, validation, and test split with seed 42 and included 1,800 cells. Exact duplicates were kept together during splitting. Patient and study grouping was unavailable, leaving generalization to new patients or studies unverified. The reported metrics are descriptive for this split, and the evaluation provides no basis for claims about statistical significance or clinical utility.",
+      "evidence": [
+        "/results/seed",
+        "/results/samples",
+        "/results/limitations"
+      ]
+    }
+  ]
+}

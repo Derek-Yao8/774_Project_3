@@ -38,7 +38,7 @@ class CodexPlanner:
         if result.returncode or "Logged in using ChatGPT" not in status:
             raise PlannerError("ChatGPT-authenticated Codex is required. Run codex login. API-key login is not accepted.")
 
-    def propose(self, prompt, directory, *, images=()):
+    def propose(self, prompt, directory, *, images=(), response_schema=None):
         images = [Path(path).resolve() for path in images]
         for path in images:
             if not path.is_file():
@@ -48,7 +48,7 @@ class CodexPlanner:
         directory.mkdir(parents=True, exist_ok=True)
         schema = directory / "response_schema.json"
         output = directory / "response.json"
-        schema.write_text(json.dumps(RESPONSE_SCHEMA), encoding="utf-8")
+        schema.write_text(json.dumps(response_schema or RESPONSE_SCHEMA), encoding="utf-8")
         (directory / "prompt.txt").write_text(prompt, encoding="utf-8")
         command = self._base() + ["exec", "--ignore-user-config", "--ephemeral", "--skip-git-repo-check", "--sandbox", "read-only",
             "-c", 'approval_policy="never"', "-c", 'web_search="disabled"',
@@ -74,3 +74,6 @@ class CodexPlanner:
             raise PlannerError(f"Codex failed (exit {result.returncode}). See {directory / 'stderr.txt'}. No paid fallback.")
         return json.loads(output.read_text(encoding="utf-8"))
 
+
+    def interpret(self, prompt, directory, schema):
+        return self.propose(prompt, directory, response_schema=schema)

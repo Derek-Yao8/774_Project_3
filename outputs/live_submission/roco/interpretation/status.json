@@ -1,0 +1,8 @@
+{
+  "status": "completed",
+  "evidence_sha256": "baf00f9789a2a147f3ef479eb9f6a0e7e4faf2cc32ea1c95d5f2c1ac43407534",
+  "authority": "reporting_only",
+  "test_results_visible": true,
+  "backend": "codex_cli_chatgpt",
+  "execution": "live_codex"
+}

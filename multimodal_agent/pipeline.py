@@ -137,6 +137,9 @@ def _run(manifest,out,seed,epochs,planner,checkpoint):
     for name in ['model.pt','preprocessors.pkl','preprocessing.json','transformed_features.npz','representations.npz']:
         shutil.copy2(out/name,out/'execution'/name)
     for name in ['splits.json','provenance.json']:shutil.copy2(out/name,inspection/name)
+    checkpoint('interpretation')
+    from .interpretation import interpret_results
+    interpret_results(out, planner=planner)
     checkpoint('reporting')
     plot_embedding(joint,clusters,split_names,out/'embedding.png')
     generate_report(out,cfg,plan,results,candidates,selected['preprocessing'])

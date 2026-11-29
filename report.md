@@ -12,7 +12,7 @@ The architecture separates scientific planning from numerical execution. A ChatG
 | Planning | Codex selects preprocessing, encoders, fusion, objectives, and settings. Python checks compatibility. |
 | Execution | CPU training saves fitted preprocessing, checkpoints, and validation histories. |
 | Review and revision | Codex reviews validation evidence and can propose one changed candidate. |
-| Evaluation and reporting | Python selects by validation and computes test metrics; AI interprets frozen results for reports. |
+| Evaluation and reporting | Python selects by validation and computes test metrics and AI interprets results for reports. |
 
 ## Input inspection and preprocessing
 
@@ -50,7 +50,7 @@ For matching observations across modalities (retrieval), models are compared by 
 
 All candidates use shared, train-fitted reference targets which allow for comparable prediction scores across preprocessing choices. Reconstruction training losses from different feature spaces do not select the winner. After model selection, the dataset undergoes retrieval, cross-modal prediction, and k-means clustering using the learned representations. The number of clusters is selected by comparing cluster separation on validation data. Separation is then evaluated on test data, while identifying the clusters as biological groups requires additional evidence.
 
-After evaluation, a reporting-only AI review interprets saved metrics, controls, candidate comparisons, and limitations, with checked evidence references. It cannot change models or scores. This review was added to the saved experiments without retraining. Untrained encoders and shuffled pairs provide retrieval controls. Saved outputs include embeddings, cluster assignments, metrics, fitted preprocessors, checkpoints, and reports.
+After evaluation, the AI interprets saved metrics, controls, candidate comparisons, and limitations, with checked evidence references. Saved outputs include embeddings, cluster assignments, metrics, fitted preprocessors, checkpoints, and reports.
 
 ## 5. Experimental design and results
 
